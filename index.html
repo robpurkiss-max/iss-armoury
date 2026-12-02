@@ -20,6 +20,17 @@
       padding-top: env(safe-area-inset-top);
     }
   </style>
+  <script>
+    // iPhone/iPad Safari blocks Google's sign-in cookie when the app sits inside another page
+    // (Google then shows a 401 error). So on Apple devices open the app directly instead.
+    // Android and desktop keep the full-screen, banner-free version below.
+    (function () {
+      var appUrl = "https://script.google.com/macros/s/AKfycbxIfqIjbDaNHsfHsFwgW-4bhq0_2eqI_WYBgZvibUqOw0HNIrFYo3d81rJKXDB5Te-u/exec";
+      var apple = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+                  (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+      if (apple) { window.location.replace(appUrl); }
+    })();
+  </script>
 </head>
 <body>
   <!-- ISS Armoury Management (Google Apps Script web app). Access is still checked by Google:
